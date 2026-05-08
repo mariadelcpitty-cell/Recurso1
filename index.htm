@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardware y Software - Recurso Inclusivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            font-size: 18px;
+        }
+        .seccion-activa { display: block; animation: fadeIn 0.5s ease-in-out; }
+        .seccion-oculta { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .draggable { cursor: grab; user-select: none; transition: transform 0.2s; }
+        .draggable:active { cursor: grabbing; transform: scale(1.05); }
+        .zona-drop { min-height: 180px; transition: all 0.3s; border-width: 4px; }
+        .zona-drop.drag-over { background-color: #e0f2fe; border-color: #3b82f6; transform: scale(1.02); }
+        button:focus, [tabindex]:focus { outline: 4px solid #f59e0b; outline-offset: 2px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Encabezado -->
+    <header class="bg-blue-900 text-white p-6 shadow-md">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-3xl font-extrabold tracking-tight">Informática: Hardware y Software</h1>
+                <p class="text-blue-200 mt-2 text-xl font-medium">7° Grado - Educación Premedia</p>
+            </div>
+            <div class="bg-white text-blue-900 px-5 py-3 rounded-xl font-bold flex items-center gap-2 shadow-sm text-lg">
+                <span>🌟</span> Recurso DUA Inclusivo
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación de 3 Pestañas -->
+    <nav class="bg-white shadow-md sticky top-0 z-10 border-b-4 border-gray-200">
+        <div class="max-w-5xl mx-auto flex flex-wrap justify-center sm:justify-start">
+            <button onclick="cambiarSeccion('entrada')" id="btn-entrada" class="px-6 py-4 font-bold text-xl border-b-4 border-blue-600 text-blue-800 bg-blue-50 flex items-center gap-2" aria-current="page">
+                <span>📖</span> 1. Presentación
+            </button>
+            <button onclick="cambiarSeccion('experiencia')" id="btn-experiencia" class="px-6 py-4 font-bold text-xl border-b-4 border-transparent text-gray-600 hover:bg-gray-100 flex items-center gap-2">
+                <span>🖱️</span> 2. Actividad Interactiva
+            </button>
+            <button onclick="cambiarSeccion('evaluacion')" id="btn-evaluacion" class="px-6 py-4 font-bold text-xl border-b-4 border-transparent text-gray-600 hover:bg-gray-100 flex items-center gap-2">
+                <span>✅</span> 3. Evaluación
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto p-6 md:p-8 flex-grow w-full">
+
+        <!-- PESTAÑA 1: PRESENTACIÓN -->
+        <section id="entrada" class="seccion-activa">
+            <h2 id="titulo-entrada" class="text-4xl font-extrabold text-gray-900 mb-6 border-l-8 border-blue-600 pl-4" tabindex="-1">Conceptos Fundamentales</h2>
+            
+            <p class="text-2xl mb-8 text-gray-800 leading-relaxed bg-white p-6 rounded-2xl shadow-sm border-2 border-gray-100">
+                Una computadora es un sistema que funciona gracias a la unión del <strong>Hardware</strong> (la parte física) y el <strong>Software</strong> (la parte lógica).
+            </p>
+
+            <!-- Multimedia: Video Local y Audio Nativo -->
+            <div class="bg-blue-50 p-6 rounded-3xl border-2 border-blue-200 mb-8 grid md:grid-cols-2 gap-8 items-center shadow-inner">
+                <div class="w-full">
+                    <h3 class="text-xl font-bold text-blue-900 mb-4 flex items-center gap-2">🎥 Video Explicativo</h3>
+                    <div class="rounded-xl overflow-hidden shadow-lg bg-black border-2 border-blue-300">
+                        <video controls class="w-full aspect-video" aria-label="Video sobre Hardware y Software">
+                            <source src="mp4.mp4" type="video/mp4">
+                            Tu navegador no soporta el formato de video.
+                        </video>
+                    </div>
+                </div>
+                <div class="w-full bg-white p-6 rounded-2xl border border-blue-100 flex flex-col justify-center shadow-sm">
+                    <h3 class="text-xl font-bold text-blue-900 mb-2 flex items-center gap-2">🔊 Escuchar Explicación</h3>
+                    <p class="text-gray-600 mb-6 italic">Haz clic para escuchar la narración de la teoría (Principio de Redundancia).</p>
+                    <button 
+                        onclick="reproducirExplicacion()" 
+                        id="btn-audio"
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 px-8 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-4 active:scale-95 text-xl">
+                        <span id="icono-audio">▶️</span> <span id="texto-audio">Reproducir Audio</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-3xl shadow-lg border-2 border-gray-100 overflow-hidden" tabindex="0">
+                    <div class="bg-orange-100 p-8 text-center text-6xl">🖥️</div>
+                    <div class="p-8">
+                        <h3 class="text-3xl font-extrabold text-orange-900 mb-4">Hardware</h3>
+                        <p class="text-xl text-gray-700 font-medium">Es la parte tangible que <strong>puedes tocar</strong>.</p>
+                        <ul class="mt-4 space-y-2 text-xl font-semibold text-gray-800">
+                            <li>✔️ Monitor, Teclado y Mouse</li>
+                            <li>✔️ Memoria RAM y Procesador</li>
+                            <li>✔️ Impresora y Cables</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl shadow-lg border-2 border-gray-100 overflow-hidden" tabindex="0">
+                    <div class="bg-purple-100 p-8 text-center text-6xl">💿</div>
+                    <div class="p-8">
+                        <h3 class="text-3xl font-extrabold text-purple-900 mb-4">Software</h3>
+                        <p class="text-xl text-gray-700 font-medium">Es la parte lógica que <strong>no puedes tocar</strong>.</p>
+                        <ul class="mt-4 space-y-2 text-xl font-semibold text-gray-800">
+                            <li>✔️ Windows y Android</li>
+                            <li>✔️ Juegos y Aplicaciones</li>
+                            <li>✔️ Navegadores de Internet</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA 2: ACTIVIDAD INTERACTIVA -->
+        <section id="experiencia" class="seccion-oculta">
+            <h2 id="titulo-experiencia" class="text-4xl font-extrabold text-gray-900 mb-4 border-l-8 border-blue-600 pl-4" tabindex="-1">Actividad: Clasificación</h2>
+            <div id="mensaje-actividad" class="p-6 mb-8 rounded-2xl text-2xl font-bold text-center border-4 bg-white border-blue-200 text-blue-900 shadow-sm">
+                Arrastra los elementos a su caja correspondiente.
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 mb-10">
+                <div class="zona-drop bg-orange-50 border-dashed border-orange-300 rounded-3xl p-6" ondragover="allowDrop(event)" ondrop="drop(event, 'hardware')">
+                    <h3 class="text-2xl font-bold text-orange-800 mb-4 text-center">📦 Caja HARDWARE</h3>
+                    <div id="contenedor-hardware" class="flex flex-wrap gap-4 min-h-[100px]"></div>
+                </div>
+                <div class="zona-drop bg-purple-50 border-dashed border-purple-300 rounded-3xl p-6" ondragover="allowDrop(event)" ondrop="drop(event, 'software')">
+                    <h3 class="text-2xl font-bold text-purple-800 mb-4 text-center">📦 Caja SOFTWARE</h3>
+                    <div id="contenedor-software" class="flex flex-wrap gap-4 min-h-[100px]"></div>
+                </div>
+            </div>
+            <div class="bg-gray-100 p-8 rounded-3xl border-2 border-gray-300 text-center">
+                <h3 class="text-xl font-bold text-gray-600 mb-4">Elementos por clasificar:</h3>
+                <div id="banco-elementos" class="flex flex-wrap justify-center gap-4"></div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA 3: EVALUACIÓN -->
+        <section id="evaluacion" class="seccion-oculta">
+            <h2 id="titulo-evaluacion" class="text-4xl font-extrabold text-gray-900 mb-4 border-l-8 border-blue-600 pl-4" tabindex="-1">Evaluación Final</h2>
+            <form onsubmit="evaluar(event)" class="bg-white p-8 rounded-3xl shadow-xl border-2 border-gray-100 space-y-8 max-w-2xl mx-auto">
+                <fieldset>
+                    <legend class="text-2xl font-bold mb-6">1. ¿Cuál es la parte de la computadora que puedes tocar?</legend>
+                    <div class="space-y-4">
+                        <label class="flex items-center gap-4 p-4 border-2 rounded-xl cursor-pointer hover:bg-gray-50"><input type="radio" name="q1" value="h" class="w-6 h-6" required> <span class="text-xl">Hardware</span></label>
+                        <label class="flex items-center gap-4 p-4 border-2 rounded-xl cursor-pointer hover:bg-gray-50"><input type="radio" name="q1" value="s" class="w-6 h-6"> <span class="text-xl">Software</span></label>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend class="text-2xl font-bold mb-6">2. ¿Qué nombre reciben los programas como Windows o los videojuegos?</legend>
+                    <div class="space-y-4">
+                        <label class="flex items-center gap-4 p-4 border-2 rounded-xl cursor-pointer hover:bg-gray-50"><input type="radio" name="q2" value="h" class="w-6 h-6" required> <span class="text-xl">Hardware</span></label>
+                        <label class="flex items-center gap-4 p-4 border-2 rounded-xl cursor-pointer hover:bg-gray-50"><input type="radio" name="q2" value="s" class="w-6 h-6"> <span class="text-xl">Software</span></label>
+                    </div>
+                </fieldset>
+                <button type="submit" class="w-full bg-green-600 text-white font-bold py-5 rounded-2xl text-2xl shadow-lg hover:bg-green-700 transition-all">Enviar Respuestas</button>
+            </form>
+            <div id="resultado" class="mt-8 p-8 rounded-3xl text-center hidden font-bold text-3xl shadow-2xl border-4"></div>
+        </section>
+
+    </main>
+
+    <script>
+        // Lógica de Navegación
+        function cambiarSeccion(id) {
+            document.querySelectorAll('main > section').forEach(s => {
+                s.classList.remove('seccion-activa');
+                s.classList.add('seccion-oculta');
+            });
+            document.getElementById(id).classList.remove('seccion-oculta');
+            document.getElementById(id).classList.add('seccion-activa');
+            
+            document.querySelectorAll('nav button').forEach(b => {
+                b.classList.remove('border-blue-600', 'text-blue-800', 'bg-blue-50');
+                b.classList.add('border-transparent', 'text-gray-600');
+            });
+            const btn = document.getElementById('btn-' + id);
+            btn.classList.add('border-blue-600', 'text-blue-800', 'bg-blue-50');
+            window.scrollTo(0,0);
+        }
+
+        // Audio Nativo (Speech Synthesis)
+        function reproducirExplicacion() {
+            const texto = "Para comprender cómo funciona una computadora, debemos entender la diferencia entre Hardware y Software. El Hardware es la parte física y tangible, aquello que puedes tocar con tus manos. Por ejemplo: el monitor, el teclado y los circuitos internos. Por otro lado, el Software es la parte lógica e intangible. Son los programas, aplicaciones y sistemas operativos que le dicen al hardware qué debe hacer. Ambos trabajan juntos para que puedas navegar por Internet, jugar o estudiar.";
+            
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                document.getElementById('texto-audio').textContent = "Reproducir Audio";
+                document.getElementById('icono-audio').textContent = "▶️";
+                return;
+            }
+
+            const msg = new SpeechSynthesisUtterance(texto);
+            msg.lang = 'es-ES';
+            msg.rate = 0.95;
+            msg.onstart = () => {
+                document.getElementById('texto-audio').textContent = "Detener Audio";
+                document.getElementById('icono-audio').textContent = "⏹️";
+            };
+            msg.onend = () => {
+                document.getElementById('texto-audio').textContent = "Reproducir Audio";
+                document.getElementById('icono-audio').textContent = "▶️";
+            };
+            window.speechSynthesis.speak(msg);
+        }
+
+        // Lógica Drag & Drop
+        const items = [
+            { id: 'i1', n: '⌨️ Teclado', t: 'hardware' },
+            { id: 'i2', n: '🪟 Windows', t: 'software' },
+            { id: 'i3', n: '🖥️ Monitor', t: 'hardware' },
+            { id: 'i4', n: '🎮 Videojuego', t: 'software' }
+        ];
+
+        function initApp() {
+            const banco = document.getElementById('banco-elementos');
+            items.forEach(item => {
+                const d = document.createElement('div');
+                d.id = item.id;
+                d.className = 'draggable bg-white p-4 rounded-xl shadow-md border-2 border-gray-200 font-bold text-xl';
+                d.draggable = true;
+                d.textContent = item.n;
+                d.dataset.tipo = item.t;
+                d.ondragstart = (e) => e.dataTransfer.setData('text', e.target.id);
+                banco.appendChild(d);
+            });
+        }
+
+        function allowDrop(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+        function drop(e, tipoCaja) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            const id = e.dataTransfer.getData('text');
+            const el = document.getElementById(id);
+            const msg = document.getElementById('mensaje-actividad');
+            
+            if (el && el.dataset.tipo === tipoCaja) {
+                e.currentTarget.querySelector('div').appendChild(el);
+                el.draggable = false;
+                el.className = 'bg-green-600 text-white p-4 rounded-xl font-bold shadow-md';
+                msg.textContent = "¡Muy bien!";
+                msg.className = "p-6 mb-8 rounded-2xl text-2xl font-bold text-center border-4 bg-green-100 border-green-500 text-green-900";
+            } else if (el) {
+                msg.textContent = "¡Ese no va ahí, inténtalo de nuevo!";
+                msg.className = "p-6 mb-8 rounded-2xl text-2xl font-bold text-center border-4 bg-red-100 border-red-500 text-red-900";
+            }
+        }
+
+        function evaluar(e) {
+            e.preventDefault();
+            const res = document.getElementById('resultado');
+            const p1 = e.target.q1.value === 'h';
+            const p2 = e.target.q2.value === 's';
+            res.classList.remove('hidden');
+            if (p1 && p2) {
+                res.textContent = "¡Excelente! Puntuación: 2/2";
+                res.className = "mt-8 p-8 rounded-3xl text-center font-bold text-3xl shadow-2xl border-4 bg-green-100 border-green-500 text-green-900";
+            } else {
+                res.textContent = "Sigue repasando. Puntuación: " + ((p1?1:0)+(p2?1:0)) + "/2";
+                res.className = "mt-8 p-8 rounded-3xl text-center font-bold text-3xl shadow-2xl border-4 bg-orange-100 border-orange-500 text-orange-900";
+            }
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
